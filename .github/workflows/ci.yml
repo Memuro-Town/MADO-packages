@@ -48,7 +48,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Node.js をセットアップする
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
           node-version: '20'
           # package-lock.json を元に npm の依存関係キャッシュを効かせ、
