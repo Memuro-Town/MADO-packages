@@ -45,7 +45,7 @@ jobs:
 
     steps:
       - name: リポジトリを取得する
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Node.js をセットアップする
         uses: actions/setup-node@v4
