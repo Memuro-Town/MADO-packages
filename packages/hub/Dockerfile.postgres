@@ -1,5 +1,5 @@
 FROM golang:1.27.3 AS trust-store
-FROM postgres:16 AS xml-builder
+FROM postgres:19 AS xml-builder
 ARG LIBXML2_VERSION=2.12.7+dfsg+really2.9.14-2.1+deb13u3
 COPY --from=trust-store /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
 COPY security/libxml2 /security/libxml2
@@ -26,7 +26,7 @@ RUN git clone https://github.com/tianon/gosu.git /src/gosu \
 # pgAudit はAlpineの apk リポジトリには無いが、Debianの apt リポジトリには
 # postgresql-16-pgaudit として存在するため（`apt-cache search pgaudit` で確認済み）。
 # LGWAN搬入時はAlpineよりイメージサイズが大きくなる点はトレードオフとして残る。
-FROM postgres:16
+FROM postgres:19
 COPY --from=gosu-builder /gosu /usr/local/bin/gosu
 # 公式PostgresにはCAバンドルがないため、HTTPSでのAPT取得前に信頼ストアを配置する。
 COPY --from=gosu-builder /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
