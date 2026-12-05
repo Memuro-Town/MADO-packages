@@ -1,4 +1,4 @@
-FROM golang:1.27.3 AS trust-store
+FROM golang:1.27.4 AS trust-store
 FROM postgres:16 AS xml-builder
 ARG LIBXML2_VERSION=2.12.7+dfsg+really2.9.14-2.1+deb13u3
 COPY --from=trust-store /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
@@ -13,7 +13,7 @@ RUN mkdir /tmp/libxml2-fixtures \
 RUN make -C /build/libxml2-2.12.7+dfsg+really2.9.14 -j2 check > /out/upstream-check.log 2>&1 || { tail -100 /out/upstream-check.log; exit 1; }
 
 # gosu 1.20 は user データベースの無制限解析を修正。更新済みGoでビルドする。
-FROM golang:1.27.3 AS gosu-builder
+FROM golang:1.27.4 AS gosu-builder
 RUN git clone https://github.com/tianon/gosu.git /src/gosu \
     && cd /src/gosu \
     && git checkout 29b939aa5bd4dc588af765b8248f6e39150d2565 \
